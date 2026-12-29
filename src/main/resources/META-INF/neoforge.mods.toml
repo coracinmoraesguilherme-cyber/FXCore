@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="fxcore"
+version="2.0.2"
+displayName="FXCore"
+authors=""
+description='''Framework de servidor: chat, times, staff, limpeza de itens, giveback, build e AFK.'''
+
+[[dependencies.fxcore]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.fxcore]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
