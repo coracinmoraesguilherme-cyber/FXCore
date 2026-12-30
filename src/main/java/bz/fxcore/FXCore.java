@@ -5,8 +5,6 @@ import bz.fxcore.core.config.FXCoreConfig;
 import bz.fxcore.core.database.PlayerDataManager;
 import bz.fxcore.core.otimi.server.FXTaskExecutor;
 import bz.fxcore.modules.build.particles.ParticleShapeJson;
-import bz.fxcore.modules.chat.ChannelManager;
-import bz.fxcore.modules.team.TeamManager;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -24,7 +22,6 @@ public class FXCore {
 
    public FXCore(IEventBus modEventBus) {
       modEventBus.addListener(this::setup);
-      ChannelManager.loadChannels();
       NeoForge.EVENT_BUS.addListener(this::onRegisterCommands);
       NeoForge.EVENT_BUS.addListener(this::onServerStopping);
       ParticleShapeJson.loadShapes(FMLPaths.CONFIGDIR.get());
@@ -44,8 +41,6 @@ public class FXCore {
       LOGGER.info("==============================================================");
       LOGGER.info("");
       LOGGER.info("[Modules]");
-      LOGGER.info(" + FXChat");
-      LOGGER.info(" + FXTeams");
       LOGGER.info(" + FXStaff");
       LOGGER.info(" + FXBuild");
       LOGGER.info(" + FXAFK");
@@ -54,7 +49,6 @@ public class FXCore {
       LOGGER.info("==============================================================");
       FXCoreConfig.load();
       PlayerDataManager.init();
-      TeamManager.init();
    }
 
    private void onRegisterCommands(RegisterCommandsEvent event) {

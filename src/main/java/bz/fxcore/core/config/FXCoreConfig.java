@@ -113,20 +113,10 @@ public class FXCoreConfig {
          data.lag.alertPermissionLevel = 2;
       }
 
-      if (data.teamMaxMembers < 0) {
-         data.teamMaxMembers = 0;
-      }
-
-      if (data.teamInviteExpireSeconds < 10) {
-         data.teamInviteExpireSeconds = 10;
-      }
    }
 
    public static class ConfigData {
       public boolean warningsEnabled = true;
-      // Times: 0 = sem limite de membros. Convites expiram depois de teamInviteExpireSeconds.
-      public int teamMaxMembers = 0;
-      public int teamInviteExpireSeconds = 60;
       public FXCoreConfig.ConfigData.AfkSettings afk = new FXCoreConfig.ConfigData.AfkSettings();
       public FXCoreConfig.ConfigData.LagSettings lag = new FXCoreConfig.ConfigData.LagSettings();
 

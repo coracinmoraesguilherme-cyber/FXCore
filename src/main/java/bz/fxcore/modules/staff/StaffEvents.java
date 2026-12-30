@@ -2,6 +2,7 @@ package bz.fxcore.modules.staff;
 
 import bz.fxcore.core.database.FXPlayerData;
 import bz.fxcore.core.database.PlayerDataManager;
+import java.io.File;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -10,7 +11,9 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.ServerChatEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.CommandEvent;
 import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
@@ -52,12 +55,33 @@ public class StaffEvents {
             return;
          }
 
-         if (CHAT_COMMANDS.contains(baseCommand) && FXStaffData.isMuted(player.getUUID())) {
+         if ((CHAT_COMMANDS.contains(baseCommand) || isChatChannel(commandName)) && FXStaffData.isMuted(player.getUUID())) {
             event.setCanceled(true);
             long remaining = FXStaffData.getMuteRemainingTime(player.getUUID());
             String timeText = TimeUtil.formatTime(remaining);
             player.sendSystemMessage(Component.literal("§c[FXCore] Você está mutado! Tempo restante: §f" + timeText));
          }
+      }
+   }
+
+   // Canais criados no FXChat também são comandos de fala (ex.: /vendas mensagem).
+   private static boolean isChatChannel(String command) {
+      String[] parts = command.split(" ", 2);
+      return parts.length == 2 && parts[0].matches("[a-z0-9_.+-]+") && new File("config/fxcore/channels", parts[0] + ".json").isFile();
+   }
+
+   // HIGH: cancela antes de o FXChat (prioridade normal) receber a mensagem.
+   @SubscribeEvent(priority = EventPriority.HIGH)
+   public static void onChat(ServerChatEvent event) {
+      ServerPlayer player = event.getPlayer();
+      if (isFrozen(player)) {
+         event.setCanceled(true);
+         player.sendSystemMessage(Component.literal("§c[FXCore] Você está congelado e não pode enviar mensagens."));
+      } else if (FXStaffData.isMuted(player.getUUID())) {
+         event.setCanceled(true);
+         long remaining = FXStaffData.getMuteRemainingTime(player.getUUID());
+         String timeText = remaining > 0L && remaining != Long.MAX_VALUE ? TimeUtil.formatTime(remaining) : "Permanente";
+         player.sendSystemMessage(Component.literal("§c[FXCore] Você está mutado! Tempo restante: §f" + timeText));
       }
    }
 

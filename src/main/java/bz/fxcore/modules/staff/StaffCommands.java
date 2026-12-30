@@ -220,19 +220,7 @@ public class StaffCommands {
                                  )
                                  .executes(ctx -> executeInfo((CommandSourceStack)ctx.getSource(), StringArgumentType.getString(ctx, "player")))
                            )
-                     ))
-                  .then(Commands.literal("spy").executes(context -> {
-                     ServerPlayer player = ((CommandSourceStack)context.getSource()).getPlayerOrException();
-                     FXPlayerData data = PlayerDataManager.get(player.getUUID());
-                     data.spyEnabled = !data.spyEnabled;
-                     if (data.spyEnabled) {
-                        player.sendSystemMessage(Component.literal("§a[FXStaff] Modo Spy ATIVADO."));
-                     } else {
-                        player.sendSystemMessage(Component.literal("§c[FXStaff] Modo Spy DESATIVADO."));
-                     }
-
-                     return 1;
-                  })))
+                     )))
                .then(
                   Commands.literal("freeze")
                      .then(

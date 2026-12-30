@@ -7,7 +7,7 @@ modId="fxcore"
 version="${mod_version}"
 displayName="FXCore"
 authors=""
-description='''Framework de servidor: chat, times, staff, build e AFK.'''
+description='''Framework de servidor: staff, build e AFK.'''
 
 [[dependencies.fxcore]]
     modId="neoforge"
