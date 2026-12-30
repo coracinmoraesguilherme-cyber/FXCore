@@ -6,8 +6,6 @@ import bz.fxcore.core.util.SimpleCommand;
 import bz.fxcore.modules.build.FXBuildCommand;
 import bz.fxcore.modules.chat.ChatCommand;
 import bz.fxcore.modules.chat.TeamChatCommand;
-import bz.fxcore.modules.clear.FXClearCommand;
-import bz.fxcore.modules.giveback.GiveBCommand;
 import bz.fxcore.modules.staff.SimpleModCommands;
 import bz.fxcore.modules.staff.StaffCommands;
 import bz.fxcore.modules.team.TeamCommands;
@@ -26,9 +24,7 @@ public class CommandRegistry {
       TeamCommands.register(dispatcher);
       TeamExtraCommands.register(dispatcher);
       TeamChatCommand.register(dispatcher);
-      FXClearCommand.register(dispatcher);
       FXBuildCommand.register(dispatcher, context);
-      GiveBCommand.register(dispatcher);
       SimpleCommand.register(dispatcher);
    }
 }

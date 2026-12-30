@@ -11,8 +11,6 @@ import bz.fxcore.core.staff.FXJustStaff;
 import bz.fxcore.modules.build.FXBuildConfig;
 import bz.fxcore.modules.build.particles.ParticleShapeJson;
 import bz.fxcore.modules.chat.ChannelManager;
-import bz.fxcore.modules.clear.FXClearConfig;
-import bz.fxcore.modules.giveback.GiveBConfig;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -43,10 +41,8 @@ public class FXCoreCommand {
                                  try {
                                     FXCoreConfig.load();
                                     FXBuildConfig.load();
-                                    FXClearConfig.load();
                                     ParticleShapeJson.loadShapes(FMLPaths.CONFIGDIR.get());
                                     ChannelManager.load();
-                                    GiveBConfig.load();
 
                                     for (ServerPlayer player : source.getServer().getPlayerList().getPlayers()) {
                                        PlayerDataManager.save(PlayerDataManager.get(player.getUUID()));

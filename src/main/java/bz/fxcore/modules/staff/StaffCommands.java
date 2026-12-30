@@ -2,7 +2,6 @@ package bz.fxcore.modules.staff;
 
 import bz.fxcore.core.database.FXPlayerData;
 import bz.fxcore.core.database.PlayerDataManager;
-import bz.fxcore.modules.giveback.GiveBManager;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.core.UUIDUtil;
 import java.util.ArrayList;
@@ -296,10 +295,15 @@ public class StaffCommands {
       source.sendSuccess(() -> Component.literal("§7 Banido: " + banStatus), false);
       String muteStatus = FXStaffData.isMuted(uuid) ? "§cSIM §7(" + TimeUtil.formatTime(FXStaffData.getMuteRemainingTime(uuid)) + ")" : "§aNÃO";
       source.sendSuccess(() -> Component.literal("§7 Mutado: " + muteStatus), false);
-      source.sendSuccess(() -> Component.literal("§7 Giveback Ativo: " + (GiveBManager.hasDrops(data.uuid) ? "§aSIM" : "§cNÃO")), false);
+      source.sendSuccess(() -> Component.literal("§7 Giveback Ativo: " + (hasGiveback(data.uuid) ? "§aSIM" : "§cNÃO")), false);
       source.sendSuccess(() -> Component.literal("§7 Anotações Ativas: §f" + data.notes.size() + " §8(Use /fxs history para ler)"), false);
       source.sendSuccess(() -> Component.literal("§8§m--------------------------------------------------"), false);
       return 1;
+   }
+
+   // O GiveBack agora é do mod FXClearItems; o arquivo do jogador só existe enquanto há itens guardados.
+   private static boolean hasGiveback(UUID uuid) {
+      return new java.io.File("config/fxcore/data/giveback", uuid + ".snbt").exists();
    }
 
    private static boolean isVanillaBanned(MinecraftServer server, UUID uuid, String name) {

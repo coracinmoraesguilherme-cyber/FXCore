@@ -1,9 +1,12 @@
 package bz.fxcore.core.lag;
 
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.Mob;
 import bz.fxcore.FXCore;
 import bz.fxcore.core.otimi.chunk.FXChunkBan;
 import bz.fxcore.core.otimi.chunk.RegenQueue;
-import bz.fxcore.modules.clear.FXClearManager;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -535,7 +538,7 @@ public class LagCommands {
       EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(typeId);
       AABB box = chunkBox(level, pos);
       List<Entity> targets = new ArrayList<>(
-         level.getEntities((Entity)null, box, e -> !e.isRemoved() && e.getType() == type && e.chunkPosition().equals(pos) && !FXClearManager.isProtected(e))
+         level.getEntities((Entity)null, box, e -> !e.isRemoved() && e.getType() == type && e.chunkPosition().equals(pos) && !isProtected(e))
       );
 
       for (Entity entity : targets) {
@@ -545,6 +548,21 @@ public class LagCommands {
       FXCore.LOGGER.info("[Lag] {} removeu {}× {} da chunk ({}, {}) em {}", source.getTextName(), targets.size(), typeId, pos.x, pos.z, level.dimension().location());
       send(source, "§a[FXCore] " + targets.size() + "× " + ChunkLagStats.shortName(typeId) + " removidos (nomeados, domesticados e presos em corda foram poupados).");
       return 1;
+   }
+
+   /** Nunca limpa jogadores, nem mobs com nome, domesticados, presos em corda, montados ou marcados como persistentes. */
+   private static boolean isProtected(Entity entity) {
+      if (entity instanceof Player) {
+         return true;
+      } else if (entity.hasCustomName() || entity.isVehicle() || entity.isPassenger()) {
+         return true;
+      } else if (entity instanceof TamableAnimal tamable && tamable.isTame()) {
+         return true;
+      } else if (entity instanceof AbstractHorse horse && horse.isTamed()) {
+         return true;
+      } else {
+         return entity instanceof Mob mob && (mob.isPersistenceRequired() || mob.isLeashed());
+      }
    }
 
    private static AABB chunkBox(ServerLevel level, ChunkPos pos) {

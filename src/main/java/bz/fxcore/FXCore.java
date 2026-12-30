@@ -46,9 +46,7 @@ public class FXCore {
       LOGGER.info("[Modules]");
       LOGGER.info(" + FXChat");
       LOGGER.info(" + FXTeams");
-      LOGGER.info(" + FXClearItems");
       LOGGER.info(" + FXStaff");
-      LOGGER.info(" + FXGiveBack");
       LOGGER.info(" + FXBuild");
       LOGGER.info(" + FXAFK");
       LOGGER.info("");

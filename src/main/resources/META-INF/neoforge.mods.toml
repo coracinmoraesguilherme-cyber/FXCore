@@ -4,10 +4,10 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="fxcore"
-version="2.0.2"
+version="${mod_version}"
 displayName="FXCore"
 authors=""
-description='''Framework de servidor: chat, times, staff, limpeza de itens, giveback, build e AFK.'''
+description='''Framework de servidor: chat, times, staff, build e AFK.'''
 
 [[dependencies.fxcore]]
     modId="neoforge"
